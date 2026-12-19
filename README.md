@@ -37,4 +37,4 @@ npm run preview  # Preview production build
 - Desktop Application: **[mohamed-alzarzour/OptiType](https://github.com/mohamed-alzarzour/OptiType)**
 
 ## License
-MIT © 2026 Mohamed Alzarzour
+Licensed under the **[MIT License](LICENSE)** © 2026 Mohamed Alzarzour
