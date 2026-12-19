@@ -1,15 +1,33 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { languages, useTranslations } from '../../i18n/ui';
-export function getStaticPaths(){return Object.keys(languages).map(l=>({params:{lang:l}}));}
-const {lang}=Astro.params; const t=useTranslations(lang as any);
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+	return Object.keys(languages).map((l) => ({ params: { lang: l } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const demoPhrases = lang === 'tr'
+	? [
+		'Merhaba, gözlerimle yazıyorum!',
+		'Özel donanım gerekmez — sadece standart web kamerası.',
+		'PySide6 şeffaf masaüstü katmanı ile her uygulamaya yazın.',
+		'OptiType v8.0 — ücretsiz, çevrimdışı ve açık kaynak.',
+	]
+	: [
+		'Hello, I am typing with my eyes!',
+		'No special hardware needed — just any standard webcam.',
+		'Type into Chrome, editors, or chat via Desktop Overlay.',
+		'OptiType v8.0 — free, 100% offline, and open source.',
+	];
 ---
-<Layout title="OptiType — Type with Your Eyes">
+<Layout title={lang === 'tr' ? 'OptiType — Gözlerinizle Yazın' : 'OptiType — Type with Your Eyes'}>
 
 <!-- HERO -->
-<section class="relative min-h-[92vh] flex items-center overflow-hidden">
-	<!-- Data flow lines -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden">
 	<div class="absolute inset-0 pointer-events-none overflow-hidden">
 		<div class="data-line" style="left:10%;height:40%;animation-delay:0s;animation-duration:6s"></div>
 		<div class="data-line" style="left:25%;height:30%;animation-delay:2s;animation-duration:8s"></div>
@@ -55,12 +73,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 					</div>
 				</div>
 			</div>
-			<!-- Floating labels -->
 			<div class="absolute -top-4 -right-4 glass rounded-xl px-3 py-2 text-xs font-mono a-up-4" style="color:var(--c-text2)">
 				<span style="color:var(--c-blue)">●</span> {t('hero.tracking')}
 			</div>
 			<div class="absolute -bottom-4 -left-4 glass rounded-xl px-3 py-2 text-xs font-mono a-up-4" style="color:var(--c-text2)">
-				CONF: <span style="color:var(--c-green)">97.25%</span>
+				MLP: <span style="color:var(--c-green)">97.05%</span>
 			</div>
 		</div>
 	</div>
@@ -72,7 +89,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		<div class="glass rounded-2xl px-6 py-5 flex items-center gap-4">
 			<div class="w-3 h-3 rounded-full animate-pulse shrink-0" style="background:var(--c-green)"></div>
 			<div class="font-mono text-base md:text-lg flex-1 min-h-[1.5em]" style="color:var(--c-text)">
-				<span id="typed-text"></span><span style="color:var(--c-blue);animation:blink 1s step-end infinite">|</span>
+				<span id="typed-text" data-phrases={JSON.stringify(demoPhrases)}></span><span style="color:var(--c-blue);animation:blink 1s step-end infinite">|</span>
 			</div>
 			<span class="text-xs font-mono hidden sm:block" style="color:var(--c-text3)">{t('demo.label')}</span>
 		</div>
@@ -83,7 +100,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <section class="py-20 rv">
 	<div class="max-w-5xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-5 stg">
 		<div class="tilt glass rounded-2xl p-6 text-center">
-			<div class="text-4xl font-black text-grad mb-1">97%+</div>
+			<div class="text-4xl font-black text-grad mb-1">97.1%</div>
 			<div class="text-xs font-bold tracking-widest uppercase" style="color:var(--c-text3)">{t('stats.accuracy')}</div>
 		</div>
 		<div class="tilt glass rounded-2xl p-6 text-center">
@@ -95,7 +112,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			<div class="text-xs font-bold tracking-widest uppercase" style="color:var(--c-text3)">{t('stats.zones')}</div>
 		</div>
 		<div class="tilt glass rounded-2xl p-6 text-center">
-			<div class="text-4xl font-black mb-1" style="color:var(--c-blue)">&lt;50ms</div>
+			<div class="text-4xl font-black mb-1" style="color:var(--c-blue)">30–60</div>
 			<div class="text-xs font-bold tracking-widest uppercase" style="color:var(--c-text3)">{t('stats.latency')}</div>
 		</div>
 	</div>
@@ -151,14 +168,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			<h2 class="text-3xl md:text-5xl font-black mb-4" style="color:var(--c-text)">{t('feat.title')}</h2>
 		</div>
 		<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 stg rv">
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🎯</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.1')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.1d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🧠</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.2')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.2d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">📊</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.3')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.3d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🔒</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.4')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.4d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">⚙️</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.5')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.5d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">💻</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.6')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.6d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">👥</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.7')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.7d')}</p></div>
-			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">📈</div><h3 class="font-bold mb-2 group-hover:text-grad transition-colors" style="color:var(--c-text)">{t('feat.8')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.8d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🪟</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.1')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.1d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🧠</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.2')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.2d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">✨</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.3')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.3d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🔒</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.4')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.4d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">👁️</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.5')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.5d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">🎯</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.6')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.6d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">📊</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.7')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.7d')}</p></div>
+			<div class="tilt glass rounded-2xl p-6 group"><div class="text-2xl mb-3">⚡</div><h3 class="font-bold mb-2" style="color:var(--c-text)">{t('feat.8')}</h3><p class="text-sm" style="color:var(--c-text2)">{t('feat.8d')}</p></div>
 		</div>
 	</div>
 </section>
@@ -179,7 +196,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			</div>
 			<div class="flex-1 w-full rv-r">
 				<div class="tilt scanl rounded-2xl p-3 shadow-[0_20px_60px_rgba(0,0,0,0.3)]" style="background:var(--c-bg2);border:1px solid var(--c-border)">
-					<img src={`${base}/images/screenshots/settings.png`} alt="Settings" class="rounded-xl" style="border:1px solid var(--c-border)" />
+					<img src={`${base}/images/screenshots/insights.png`} alt="OptiType Training Insights" class="rounded-xl w-full" style="border:1px solid var(--c-border)" />
 				</div>
 			</div>
 		</div>
@@ -191,7 +208,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			</div>
 			<div class="flex-1 w-full rv-l">
 				<div class="tilt scanl rounded-2xl p-3 shadow-[0_20px_60px_rgba(0,0,0,0.3)]" style="background:var(--c-bg2);border:1px solid var(--c-border)">
-					<img src={`${base}/images/screenshots/typing_interface.png`} alt="Typing" class="rounded-xl" style="border:1px solid var(--c-border)" />
+					<img src={`${base}/images/screenshots/typing_interface.png`} alt="OptiType v8 PySide6 Typing Workspace" class="rounded-xl w-full" style="border:1px solid var(--c-border)" />
 				</div>
 			</div>
 		</div>
@@ -203,7 +220,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 	<div class="max-w-4xl mx-auto px-5 text-center">
 		<p class="text-xs font-bold tracking-[0.2em] uppercase mb-6" style="color:var(--c-text3)">{t('tech.label')}</p>
 		<div class="flex flex-wrap justify-center gap-x-10 gap-y-3" style="color:var(--c-text2)">
-			<span>🐍 Python</span><span>👁️ MediaPipe</span><span>📷 OpenCV</span><span>🧠 scikit-learn</span><span>🔢 NumPy</span>
+			<span>🐍 Python</span><span>🖥️ PySide6 (Qt 6)</span><span>👁️ MediaPipe</span><span>📷 OpenCV</span><span>🧠 scikit-learn</span><span>📊 Matplotlib</span>
 		</div>
 	</div>
 </section>
@@ -224,30 +241,40 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-	// Typing effect
 	const el=document.getElementById('typed-text');
-	if(!el)return;
-	const ph=['Hello, I am typing with my eyes!','No special hardware needed.','97.25% accuracy with any webcam.','OptiType — free and open source.'];
-	let pi=0,ci=0,dl=false;
-	function tk(){const p=ph[pi];if(!dl){el.textContent=p.substring(0,ci+1);ci++;if(ci>=p.length){dl=true;setTimeout(tk,2200);return;}setTimeout(tk,55+Math.random()*35);}else{el.textContent=p.substring(0,ci);ci--;if(ci<0){dl=false;ci=0;pi=(pi+1)%ph.length;setTimeout(tk,400);return;}setTimeout(tk,25);}}
-	setTimeout(tk,800);
+	if(el){
+		const ph: string[] = JSON.parse(el.dataset.phrases || '[]');
+		if(ph.length){
+			let pi=0,ci=0,dl=false;
+			const tk=()=>{
+				const p=ph[pi];
+				if(!dl){
+					el.textContent=p.substring(0,ci+1);ci++;
+					if(ci>=p.length){dl=true;setTimeout(tk,2200);return;}
+					setTimeout(tk,50+Math.random()*35);
+				} else {
+					el.textContent=p.substring(0,ci);ci--;
+					if(ci<0){dl=false;ci=0;pi=(pi+1)%ph.length;setTimeout(tk,400);return;}
+					setTimeout(tk,24);
+				}
+			};
+			setTimeout(tk,700);
+		}
+	}
 
-	// Eye tracking cursor
 	const iris=document.getElementById('eye-iris');
-	if(!iris)return;
 	const eye=document.getElementById('eye-vis');
-	document.addEventListener('mousemove',e=>{
-		if(!eye)return;
-		const r=eye.getBoundingClientRect();
-		const cx=r.left+r.width/2, cy=r.top+r.height/2;
-		const dx=e.clientX-cx, dy=e.clientY-cy;
-		const dist=Math.sqrt(dx*dx+dy*dy);
-		const maxMove=30;
-		const move=Math.min(dist/8,maxMove);
-		const angle=Math.atan2(dy,dx);
-		const ix=Math.cos(angle)*move, iy=Math.sin(angle)*move;
-		iris.style.transform=`translate(calc(-50% + ${ix}px), calc(-50% + ${iy}px))`;
-	});
+	if(iris && eye){
+		document.addEventListener('mousemove',e=>{
+			const r=eye.getBoundingClientRect();
+			const cx=r.left+r.width/2, cy=r.top+r.height/2;
+			const dx=e.clientX-cx, dy=e.clientY-cy;
+			const dist=Math.sqrt(dx*dx+dy*dy);
+			const move=Math.min(dist/8,30);
+			const angle=Math.atan2(dy,dx);
+			iris.style.transform=`translate(calc(-50% + ${Math.cos(angle)*move}px), calc(-50% + ${Math.sin(angle)*move}px))`;
+		});
+	}
 });
 </script>
 </Layout>
