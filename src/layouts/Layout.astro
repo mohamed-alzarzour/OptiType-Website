@@ -11,7 +11,7 @@ interface Props {
 
 const {
 	title,
-	description = 'OptiType v8.0 — ML-powered eye-tracking typing system with PySide6 desktop overlay, EN/TR word prediction, and 5 scikit-learn models. 100% offline & open-source.',
+	description = 'OptiType v8.0 — ML-powered eye-tracking typing system with PySide6 desktop overlay, EN/TR word prediction, and 5 scikit-learn models. 100% offline & free to use.',
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -152,7 +152,7 @@ const trHref = switchLangPath(Astro.url, 'tr', base);
 				</div>
 			</div>
 			<div class="mt-6 pt-4 flex flex-col sm:flex-row justify-between text-xs gap-2" style="border-top:1px solid var(--c-border); color:var(--c-text3)">
-				<p>&copy; {new Date().getFullYear()} OptiType &middot; Mohamed Alzarzour</p>
+				<p>&copy; {new Date().getFullYear()} OptiType &middot; Mohamed Alzarzour &middot; All Rights Reserved</p>
 				<p>{t('footer.tagline')}</p>
 			</div>
 		</div>

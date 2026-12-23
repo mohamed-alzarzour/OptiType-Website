@@ -14,7 +14,7 @@ export const ui = {
     'nav.download': 'Download',
     'nav.docs': 'Documentation',
     'menu.title': 'Menu',
-    'footer.desc': 'ML-powered hands-free eye-tracking typing system. Free & open-source.',
+    'footer.desc': 'ML-powered hands-free eye-tracking typing system. Free to use & 100% offline.',
     'footer.tagline': 'PySide6 · MediaPipe · scikit-learn · 100% Offline',
 
     // Hero
@@ -82,7 +82,7 @@ export const ui = {
     // Tech & CTA
     'tech.label': 'Built With',
     'cta.title': 'Ready to try OptiType v8.0?',
-    'cta.desc': 'Free, open-source, and 100% offline. Native Linux (.deb / .AppImage / .tar.gz) & Windows 10/11 (.exe / portable .zip) builds.',
+    'cta.desc': 'Free to use and 100% offline. Native Linux (.deb / .AppImage / .tar.gz) & Windows 10/11 (.exe / portable .zip) builds.',
     'cta.btn': 'Get Started',
 
     // About
@@ -91,7 +91,7 @@ export const ui = {
     'about.problem.title': 'The Problem',
     'about.problem.desc': 'Commercial eye-tracking assistive hardware often costs $5,000–$15,000 and relies on specialized infrared sensors, leaving hands-free communication out of reach for most people with motor disabilities.',
     'about.solution.title': 'The Solution',
-    'about.solution.desc': 'OptiType is a free, open-source, software-only desktop application powered by PySide6, MediaPipe, and scikit-learn. Using only a standard webcam, it enables real-time gaze typing, offline word prediction, and OS-wide desktop overlay input.',
+    'about.solution.desc': 'OptiType is a free, 100% offline, software-only desktop application powered by PySide6, MediaPipe, and scikit-learn. Using only a standard webcam, it enables real-time gaze typing, offline word prediction, and OS-wide desktop overlay input.',
     'about.details.title': 'Project Details',
     'about.details.dev': 'Developer',
     'about.details.sup': 'Supervisor',
@@ -106,7 +106,7 @@ export const ui = {
     'dl.desc': 'Standalone desktop application — 100% offline with zero cloud dependencies.',
     'dl.recommended': 'Recommended',
     'dl.requirements': 'System Requirements',
-    'dl.source': 'View Source & Releases on GitHub',
+    'dl.source': 'View Project & Releases on GitHub',
     'dl.linux.sub': 'Debian 12+ / Ubuntu 22.04+ (x86_64)',
     'dl.linux.btn': 'Download .deb Package',
     'dl.linux.req1': 'Standard Webcam (720p+)',
@@ -136,7 +136,7 @@ export const ui = {
     'nav.download': 'İndir',
     'nav.docs': 'Belgeler',
     'menu.title': 'Menü',
-    'footer.desc': 'Makine öğrenmesi destekli eller serbest göz takip yazma sistemi. Ücretsiz ve açık kaynak.',
+    'footer.desc': 'Makine öğrenmesi destekli eller serbest göz takip yazma sistemi. Ücretsiz ve %100 çevrimdışı.',
     'footer.tagline': 'PySide6 · MediaPipe · scikit-learn · %100 Çevrimdışı',
 
     'hero.badge': 'v8.0 · PySide6 Masaüstü Katmanı · Özel Donanım Gerekmez',
@@ -197,7 +197,7 @@ export const ui = {
 
     'tech.label': 'Kullanılan Teknolojiler',
     'cta.title': 'OptiType v8.0 denemeye hazır mısınız?',
-    'cta.desc': 'Ücretsiz, açık kaynaklı ve %100 çevrimdışı. Linux (.deb / .AppImage / .tar.gz) ve Windows 10/11 (.exe / taşınabilir .zip) sürümleri.',
+    'cta.desc': 'Ücretsiz ve %100 çevrimdışı. Linux (.deb / .AppImage / .tar.gz) ve Windows 10/11 (.exe / taşınabilir .zip) sürümleri.',
     'cta.btn': 'Başla',
 
     'about.title': 'OptiType Hakkında',
@@ -205,7 +205,7 @@ export const ui = {
     'about.problem.title': 'Problem',
     'about.problem.desc': 'Ticari göz takip destekli yazma donanımları genellikle 5.000–15.000 dolar maliyetlidir ve özel kızılötesi sensörlere ihtiyaç duyar; bu durum motor engelli bireyler için büyük bir erişilebilirlik engeli oluşturur.',
     'about.solution.title': 'Çözüm',
-    'about.solution.desc': 'OptiType, PySide6, MediaPipe ve scikit-learn ile geliştirilmiş ücretsiz, açık kaynaklı ve tamamen yazılımsal bir masaüstü uygulamasıdır. Standart bir web kamerası ile gerçek zamanlı gözle yazma, kelime tahmini ve şeffaf masaüstü katmanı sunar.',
+    'about.solution.desc': 'OptiType, PySide6, MediaPipe ve scikit-learn ile geliştirilmiş ücretsiz, %100 çevrimdışı ve tamamen yazılımsal bir masaüstü uygulamasıdır. Standart bir web kamerası ile gerçek zamanlı gözle yazma, kelime tahmini ve şeffaf masaüstü katmanı sunar.',
     'about.details.title': 'Proje Bilgileri',
     'about.details.dev': 'Geliştirici',
     'about.details.sup': 'Danışman',
@@ -219,7 +219,7 @@ export const ui = {
     'dl.desc': 'Bağımsız masaüstü uygulaması — bulut bağımlılığı olmadan %100 çevrimdışı.',
     'dl.recommended': 'Önerilen',
     'dl.requirements': 'Sistem Gereksinimleri',
-    'dl.source': "GitHub'da Kaynak Kodu ve Sürümleri Görüntüle",
+    'dl.source': "GitHub'da Projeyi ve Sürümleri Görüntüle",
     'dl.linux.sub': 'Debian 12+ / Ubuntu 22.04+ (x86_64)',
     'dl.linux.btn': '.deb Paketini İndir',
     'dl.linux.req1': 'Standart Web Kamerası (720p+)',

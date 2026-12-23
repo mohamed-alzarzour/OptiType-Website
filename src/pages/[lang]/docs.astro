@@ -45,7 +45,7 @@ const isTr = lang === 'tr';
 
 				<!-- 1. Installation -->
 				<h2 id="installation" class="scroll-mt-28">
-					{isTr ? '1. Kurulum (Linux, Windows ve Kaynak Kod)' : '1. Installation (Linux, Windows & Source)'}
+					{isTr ? '1. Kurulum (Linux ve Windows)' : '1. Installation (Linux & Windows)'}
 				</h2>
 				<p>
 					{isTr
@@ -71,12 +71,14 @@ const isTr = lang === 'tr';
 				</div>
 
 				<div class="glass rounded-xl p-6 my-5">
-					<h4 class="mt-0">{isTr ? 'Kaynaktan Çalıştırma (Linux / Windows)' : 'Run from Source (Linux / Windows)'}</h4>
-					<pre><code>git clone https://github.com/mohamed-alzarzour/OptiType.git
-cd OptiType
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -r requirements.txt
-python app.py</code></pre>
+					<h4 class="mt-0">{isTr ? 'Taşınabilir Linux — .AppImage ve .tar.gz' : 'Portable Linux — .AppImage & .tar.gz'}</h4>
+					<pre><code># AppImage (any Linux distro, no install required):
+chmod +x OptiType-8.0.0-x86_64.AppImage
+./OptiType-8.0.0-x86_64.AppImage
+
+# Or portable tar.gz archive:
+tar -xzf OptiType_8.0.0_linux_x86_64.tar.gz
+./OptiType/OptiType</code></pre>
 				</div>
 
 				<hr class="my-10" style="border-color:var(--c-border)" />
